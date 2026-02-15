@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Все посты • LessonHub{% endblock %}
+
+{% block content %}
+<section class="card" style="margin-top:18px">
+  <div class="card__hd">
+    <h2>Все посты</h2>
+    <a class="btn btn--primary" href="{{ url_for('posts.add_post') }}">+ Добавить</a>
+  </div>
+
+  <div class="card__bd">
+    {% if posts %}
+      <div class="list">
+        {% for p in posts %}
+          <div class="item">
+            <div class="item__main">
+              <p class="item__title">
+                <a href="{{ url_for('posts.get_post', post_id=p.id) }}">{{ p.title }}</a>
+              </p>
+              <p class="item__desc">{{ p.description }}</p>
+            </div>
+            <div class="item__right">
+              <a class="btn btn--ghost" href="{{ url_for('posts.get_post', post_id=p.id) }}">Открыть</a>
+                <form method="post" action="{{ url_for('posts.delete_post_route', post_id=p.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn btn--danger" type="submit">Удалить</button>
+                </form>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="helper">Здесь пусто. Создай первый пост.</div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

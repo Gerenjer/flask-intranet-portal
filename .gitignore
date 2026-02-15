@@ -1,0 +1,47 @@
+# --- Virtualenv ---
+.venv/
+venv/
+env/
+
+# --- Python cache / bytecode ---
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Test / coverage ---
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.coverage.xml
+
+# --- Builds / packages ---
+build/
+dist/
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+
+# --- Flask ---
+instance/
+*.log
+
+# --- Local DB (если используешь sqlite) ---
+*.sqlite3
+*.db
+
+# --- Env secrets ---
+.env
+.env.*
+*.env
+
+# --- IDE / OS junk ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Jupyter (если вдруг) ---
+.ipynb_checkpoints/

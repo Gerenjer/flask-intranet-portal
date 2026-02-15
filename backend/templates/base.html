@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Lesson Project{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="{{ url_for('posts.index') }}">
+        <span class="brand__logo" aria-hidden="true"></span>
+        <span>Lesson<span style="opacity:.7">Hub</span></span>
+      </a>
+
+      <nav class="nav">
+        <a class="{% if request.endpoint == 'posts.index' %}active{% endif %}" href="{{ url_for('posts.index') }}">Главная</a>
+        <a class="pill {% if request.endpoint == 'posts.get_all_posts' %}active{% endif %}" href="{{ url_for('posts.get_all_posts') }}">Все посты</a>
+        <a class="pill {% if request.endpoint == 'posts.add_post' %}active{% endif %}" href="{{ url_for('posts.add_post') }}">Добавить</a>
+
+        {% if current_user.is_authenticated %}
+          <span class="chip">👤 {{ current_user.username }}</span>
+          <a class="btn btn--ghost" href="{{ url_for('auth.logout') }}">Выйти</a>
+        {% else %}
+          <a class="btn btn--ghost" href="{{ url_for('auth.login') }}">Войти</a>
+          <a class="btn btn--primary" href="{{ url_for('auth.register') }}">Регистрация</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div>© {{ (now() if now is defined else "") }} LessonHub • стиль “intranet home”</div>
+    </div>
+  </footer>
+</body>
+</html>

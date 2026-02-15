@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Вход • LessonHub{% endblock %}
+
+{% block content %}
+<section class="card" style="margin-top:18px; max-width:560px">
+  <div class="card__hd">
+    <h2>Вход</h2>
+    <a class="btn btn--ghost" href="{{ url_for('posts.index') }}">На главную</a>
+  </div>
+
+  <div class="card__bd">
+    <form class="form" method="post">
+      {{ form.hidden_tag() }}
+
+      <div class="field">
+        <label>{{ form.username.label.text }}</label>
+        {{ form.username(placeholder="Username") }}
+      </div>
+
+      <div class="field">
+        <label>{{ form.password.label.text }}</label>
+        {{ form.password(placeholder="Password") }}
+      </div>
+
+      <div class="form__row" style="justify-content:space-between">
+        <label class="chip" style="cursor:pointer">
+          {{ form.remember_me() }} <span>Remember me</span>
+        </label>
+        {{ form.submit(class_="btn btn--primary") }}
+      </div>
+
+      <div class="helper">
+        Нет аккаунта? <a href="{{ url_for('auth.register') }}" style="text-decoration:underline">Регистрация</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block title %}Главная • LessonHub{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero__inner">
+    <div>
+      <div class="chip">🏠 Company Home</div>
+      <h1 class="hero__title">Центр проекта: посты, быстрые действия и последние обновления</h1>
+      <p class="hero__sub">
+        Это “домашняя страница” твоего проекта: быстро добавить пост, открыть все записи, перейти к авторизации
+        и смотреть последние изменения в одном месте.
+      </p>
+
+      <div class="hero__meta">
+        <span class="chip">⚡ Быстро</span>
+        <span class="chip">🧩 Чистая сетка</span>
+        <span class="chip">📱 Адаптивно</span>
+      </div>
+
+      <div class="actions">
+        <a class="action" href="{{ url_for('posts.add_post') }}">
+          <b>Добавить пост</b>
+          <span>Создать новую запись</span>
+        </a>
+        <a class="action" href="{{ url_for('posts.get_all_posts') }}">
+          <b>Все посты</b>
+          <span>Список + переход в детали</span>
+        </a>
+        {% if current_user.is_authenticated %}
+          <a class="action" href="{{ url_for('auth.logout') }}">
+            <b>Выйти</b>
+            <span>Завершить сессию</span>
+          </a>
+        {% else %}
+          <a class="action" href="{{ url_for('auth.login') }}">
+            <b>Войти</b>
+            <span>Доступ к функциям</span>
+          </a>
+        {% endif %}
+        <a class="action" href="#news">
+          <b>Обновления</b>
+          <span>Последние записи ниже</span>
+        </a>
+      </div>
+    </div>
+
+    <aside class="hero__card">
+      <h3>Статистика</h3>
+      <div class="hero__stats">
+        <div class="stat">
+          <b>{{ posts_count }}</b>
+          <span>Всего постов</span>
+        </div>
+        <div class="stat">
+          <b>{% if current_user.is_authenticated %}OK{% else %}—{% endif %}</b>
+          <span>Доступ</span>
+        </div>
+        <div class="stat">
+          <b>v1</b>
+          <span>Сборка</span>
+        </div>
+      </div>
+
+      <div style="margin-top:12px" class="helper">
+        Подсказка: этот блок легко расширить (события, “документы”, календарь).
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="grid" id="news">
+  <div class="card">
+    <div class="card__hd">
+      <h2>Последние посты</h2>
+      <a class="btn btn--ghost" href="{{ url_for('posts.get_all_posts') }}">Открыть все</a>
+    </div>
+    <div class="card__bd">
+      {% if posts %}
+        <div class="list">
+          {% for p in posts[:6] %}
+            <div class="item">
+              <div class="item__main">
+                <p class="item__title">
+                  <a href="{{ url_for('posts.get_post', post_id=p.id) }}">{{ p.title }}</a>
+                </p>
+                <p class="item__desc">{{ p.description }}</p>
+              </div>
+              <div class="item__right">
+                <a class="btn btn--ghost" href="{{ url_for('posts.get_post', post_id=p.id) }}">Детали</a>
+                <form method="post" action="{{ url_for('posts.delete_post_route', post_id=p.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn btn--danger" type="submit">Удалить</button>
+                </form>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="helper">Постов пока нет. Нажми “Добавить пост”.</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <aside class="card">
+    <div class="card__hd">
+      <h2>Виджеты</h2>
+    </div>
+    <div class="card__bd">
+      <div class="list">
+        <div class="item">
+          <div class="item__main">
+            <p class="item__title">Быстрый старт</p>
+            <p class="item__desc">Создай 3–5 постов, затем добавим редактирование и теги.</p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item__main">
+            <p class="item__title">Секция “Resources”</p>
+            <p class="item__desc">Сюда можно вставить ссылки на документацию/репозиторий.</p>
+          </div>
+        </div>
+        <div class="item">
+          <div class="item__main">
+            <p class="item__title">Авторизация</p>
+            <p class="item__desc">Без логина закрывай add/delete через @login_required.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+</section>
+{% endblock %}

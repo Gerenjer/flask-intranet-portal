@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Добавить • LessonHub{% endblock %}
+
+{% block content %}
+<section class="card" style="margin-top:18px">
+  <div class="card__hd">
+    <h2>Новый пост</h2>
+    <a class="btn btn--ghost" href="{{ url_for('posts.index') }}">На главную</a>
+  </div>
+
+  <div class="card__bd">
+    <form class="form" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <div class="field">
+        <label for="title">Заголовок</label>
+        <input id="title" name="title" placeholder="Например: План на неделю" required>
+      </div>
+
+      <div class="field">
+        <label for="description">Описание</label>
+        <textarea id="description" name="description" placeholder="Коротко и по делу..."></textarea>
+      </div>
+
+      <div class="form__row">
+        <button class="btn btn--primary" type="submit">Сохранить</button>
+        <a class="btn btn--ghost" href="{{ url_for('posts.get_all_posts') }}">Отмена</a>
+        <span class="helper">После сохранения вернёт на главную (как у тебя в роуте).</span>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

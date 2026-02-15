@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Пост • LessonHub{% endblock %}
+
+{% block content %}
+<section class="card" style="margin-top:18px">
+  <div class="card__hd">
+    <h2>Детали</h2>
+    <div style="display:flex; gap:10px; flex-wrap:wrap">
+      <a class="btn btn--ghost" href="{{ url_for('posts.get_all_posts') }}">← Назад</a>
+     <form method="post" action="{{ url_for('posts.delete_post_route', post_id=post.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="btn btn--danger" type="submit">Удалить</button>
+    </form>
+    </div>
+  </div>
+
+  <div class="card__bd">
+    <h1 style="margin:0 0 10px; font-size:28px">{{ post.title }}</h1>
+    <p class="helper" style="font-size:15px; line-height:1.6">{{ post.description }}</p>
+  </div>
+</section>
+{% endblock %}
